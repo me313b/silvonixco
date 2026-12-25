@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Silvonix</title>
+<meta name="description" content="How Silvonix handles personal data.">
+<meta name="theme-color" content="#002048">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/webclip.png">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+<header class="top">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/logo-white.png" width="707" height="93" alt="Silvonix home"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#technology">Technology</a>
+      <a href="index.html#sectors">Sectors</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p>Silvonix Limited is responsible for the personal data described here.</p>
+    <h2>This website</h2>
+    <p>We do not use cookies or analytics on this website. It is hosted by GitHub, which records visitors' IP addresses for security.</p>
+    <h2>When you contact us</h2>
+    <p>When you use the contact form, the name, email address, organisation and message you enter are sent to us through a service run by Google. We use them to reply to you and to manage our business relationship, which is our legitimate interest. Our email provider stores messages for us. We do not sell your data, and we keep it only for as long as we need it.</p>
+    <h2>Your rights</h2>
+    <p>You can ask us for a copy of your data, or ask us to correct it, delete it or stop using it. Email <a href="mailto:info@silvonix.co.uk">info@silvonix.co.uk</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+    <p style="margin-top:40px">Last updated December 2026</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Silvonix Limited. Registered in England and Wales, company number 16497392. Images are concept illustrations.</p>
+    <p><a href="index.html">Home</a></p>
+  </div>
+</footer>
+<script>
+{
+  const $=(s,r=document)=>[...r.querySelectorAll(s)],one=s=>document.querySelector(s),root=document.documentElement;
+  const top=one('.top'),menu=top.querySelector('.menu'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(menu){
+    const shut=()=>{top.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+    menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(top.classList.toggle('open'))));
+    $('nav a',top).forEach(a=>a.addEventListener('click',shut));
+    addEventListener('keydown',e=>e.key==='Escape'&&shut());
+  }
+  // Tabs: one function for the sectors and for the operating modes
+  const tabset=(tabs,done)=>{
+    const pick=(t,focus,user)=>{
+      tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).toggleAttribute('data-off',!on)});
+      if(focus)t.focus();
+      if(done)done(t,tabs.indexOf(t),user);
+    };
+    tabs.forEach((t,i)=>{
+      t.addEventListener('click',()=>pick(t,false,true));
+      t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true,true)}});
+    });
+    return pick;
+  };
+  tabset($('.sectors [role=tab]'));
+  // Operating modes: the tabs set which cables carry power, and step on by themselves until one is chosen
+  const sys=one('.system'),modes=one('.modes');
+  if(sys&&modes){
+    const mt=$('[role=tab]',modes),st=$('.st',sys),pause=modes.querySelector('.pause');
+    const auto=on=>modes.classList.toggle('auto',on&&!calm);
+    const pick=tabset(mt,(t,i,user)=>{
+      sys.dataset.mode=t.dataset.mode;modes.style.setProperty('--i',i);
+      t.dataset.st.split('|').forEach((x,k)=>st[k]&&(st[k].textContent=x));
+      if(user){auto(false);look(t.dataset.mode==='plug'?.5:.66,true)}
+    });
+    const frame=sys.querySelector('.frame'),look=(f,smooth)=>{const w=frame.scrollWidth-frame.clientWidth;if(w>0)frame.scrollTo({left:w*f,behavior:smooth&&!calm?'smooth':'auto'})};
+    auto(true);look(.66);
+    mt.forEach((t,i)=>t.addEventListener('animationend',e=>{if(e.animationName==='fill'&&modes.classList.contains('auto'))pick(mt[(i+1)%mt.length])}));
+    pause.addEventListener('click',()=>{
+      const stop=!sys.classList.contains('paused');
+      sys.classList.toggle('paused',stop);modes.classList.toggle('paused',stop);pause.textContent=stop?'Play':'Pause';auto(!stop);
+    });
+    if(calm)pause.hidden=true;
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{sys.classList.toggle('away',!e.isIntersecting);modes.classList.toggle('away',!e.isIntersecting)}),{threshold:.25}).observe(sys);
+    else sys.classList.remove('away');
+  }
+  // Comparison slider
+  $('.swap input').forEach(r=>{
+    const sw=r.closest('.swap'),set=()=>sw.style.setProperty('--x',r.value+'%');let mine=false;
+    ['input','pointerdown','keydown'].forEach(e=>r.addEventListener(e,()=>{mine=true;set()}));
+    if(calm||!('IntersectionObserver' in window)){set();return}
+    r.value=100;set();
+    const io=new IntersectionObserver(es=>{
+      if(!es[0].isIntersecting)return;io.disconnect();
+      setTimeout(()=>{const t0=performance.now(),step=now=>{if(mine)return;const t=Math.min(1,(now-t0)/1900),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;r.value=100-92*e;set();if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step)},1700);
+    },{threshold:.6});io.observe(sw);
+  });
+  // Hotspots
+  const spots=$('.spot'),shut2=()=>spots.forEach(s=>s.setAttribute('aria-expanded','false'));
+  spots.forEach(s=>s.addEventListener('click',e=>{const on=s.getAttribute('aria-expanded')==='true';shut2();s.setAttribute('aria-expanded',String(!on));e.stopPropagation()}));
+  addEventListener('click',shut2);addEventListener('keydown',e=>e.key==='Escape'&&shut2());
+  // Motion tied to scrolling: header, reading progress, hero depth, and the module frame filling up
+  const hero=one('.hero'),build=one('.build');let due=0;
+  // The rack is a rendered sequence of frames, drawn to a canvas and stepped through by scrolling
+  const N=44,frames=[];let got=0,want=N-1,shown=-1;
+  const paint=()=>{
+    if(got<N||want===shown)return;
+    const cv=build.querySelector('canvas');cv.getContext('2d').drawImage(frames[want],0,0,cv.width,cv.height);shown=want;build.classList.add('live');
+  };
+  const fetchFrames=()=>{
+    if(frames.length)return;
+    for(let i=0;i<N;i++){const im=new Image();im.onload=()=>{got++;paint()};im.src='assets/cab/'+String(i).padStart(2,'0')+'.webp';frames.push(im)}
+  };
+  const onscroll=()=>{
+    due=0;const y=scrollY,vh=innerHeight;
+    top.classList.toggle('stuck',y>40);
+    root.style.setProperty('--read',(y/Math.max(1,root.scrollHeight-vh)).toFixed(4));
+    if(hero&&!calm)hero.style.setProperty('--s',Math.min(1,y/Math.max(1,hero.offsetHeight)).toFixed(3));
+    if(build&&!calm){const r=build.getBoundingClientRect(),c=(r.top+r.height/2)/vh;if(r.top<vh*2.5&&r.bottom>-vh)fetchFrames();want=Math.round(Math.min(1,Math.max(0,(.88-c)/.42))*(N-1));paint()}
+  };
+  addEventListener('scroll',()=>{if(!due)due=requestAnimationFrame(onscroll)},{passive:true});addEventListener('resize',onscroll);onscroll();
+  // Contact form: checks the fields, sends in the background, and says plainly whether it worked
+  const form=one('.form');
+  if(form){
+    const need=$('[required]',form),btn=form.querySelector('button'),fail=form.querySelector('.fail'),sent=one('.sent');
+    const bad=f=>!f.value.trim()||(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.value.trim()));
+    const mark=f=>{const b=bad(f),e=document.getElementById('e-'+f.name);e.textContent=b?f.dataset.msg:'';f.setAttribute('aria-invalid',b);b?f.setAttribute('aria-describedby',e.id):f.removeAttribute('aria-describedby');return b};
+    form.noValidate=true;
+    need.forEach(f=>{f.addEventListener('blur',()=>f.value&&mark(f));f.addEventListener('input',()=>f.getAttribute('aria-invalid')==='true'&&mark(f))});
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const wrong=need.filter(mark);if(wrong.length){wrong[0].focus();return}
+      const v=n=>form.elements[n].value.trim(),done=()=>{form.hidden=true;sent.hidden=false;sent.focus()};
+      if(v('website')){done();return}
+      fail.hidden=true;btn.disabled=true;btn.textContent='Sending';
+      try{
+        const r=await fetch(form.action,{method:'POST',body:new URLSearchParams({name:v('name'),email:v('email'),message:(v('organisation')?'Organisation: '+v('organisation')+'\n\n':'')+v('message')})});
+        if(!r.ok)throw 0;done();
+      }catch(x){fail.hidden=false;btn.disabled=false;btn.textContent='Send message'}
+    });
+  }
+  // Hero: on wide screens the unit turns slowly. Rendered frames are blended on a canvas laid over the still.
+  const hp=one('.hero picture');
+  if(__ON__&&hp&&!calm&&matchMedia('(min-width:1061px)').matches&&window.createImageBitmap){
+    const HN=__HN__,HX=__HX__,HY=__HY__,FPS=18,still=hp.querySelector('img'),cv=document.createElement('canvas'),cx=cv.getContext('2d'),bm=new Map(),asked=new Set();
+    cv.width=2240;cv.height=1260;cv.setAttribute('aria-hidden','true');
+    let blobs,on=false,t0=0,held=(HN-1)/2*1000/FPS;
+    const need=i=>{if(bm.has(i)||asked.has(i))return;asked.add(i);createImageBitmap(blobs[i]).then(b=>{bm.set(i,b);asked.delete(i)})};
+    const tick=now=>{
+      if(!on)return;
+      const span=2*(HN-1),u=((now-t0)*FPS/1000)%span,p=u<=HN-1?u:span-u,a=Math.min(HN-2,Math.floor(p)),f=p-a;
+      [a-1,a,a+1,a+2].forEach(i=>i>=0&&i<HN&&need(i));
+      if(bm.has(a)&&bm.has(a+1)){
+        cx.globalAlpha=1;cx.drawImage(bm.get(a),HX,HY);cx.globalAlpha=f;cx.drawImage(bm.get(a+1),HX,HY);
+        bm.forEach((b,i)=>{if(i<a-2||i>a+3){b.close();bm.delete(i)}});
+        if(!cv.isConnected)hp.appendChild(cv);
+      }
+      requestAnimationFrame(tick);
+    };
+    const run=go=>{if(go===on||!blobs)return;on=go;if(go){t0=performance.now()-held;requestAnimationFrame(tick)}else held=performance.now()-t0};
+    addEventListener('load',()=>setTimeout(async()=>{
+      try{
+        blobs=await Promise.all([...Array(HN)].map((_,i)=>fetch('assets/hero/'+String(i).padStart(2,'0')+'.webp').then(r=>{if(!r.ok)throw 0;return r.blob()})));
+        await still.decode();cx.drawImage(still,0,0,2240,1260);
+        let seen=false;new IntersectionObserver(es=>{seen=es[0].isIntersecting;run(seen&&!document.hidden)}).observe(hp.parentElement);
+        document.addEventListener('visibilitychange',()=>run(seen&&!document.hidden));
+      }catch(e){}
+    },1800));
+  }
+  // Capabilities: hairlines from each line of text to its point on the unit, drawn in when the picture comes into view
+  const cm=one('.capmap');
+  if(cm){
+    const svg=cm.querySelector('svg'),items=$('[data-pin]',cm),pins=$('.pin',cm);
+    const paths=items.map((it,i)=>{
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path'),pin=pins[+it.dataset.pin];p.setAttribute('pathLength','1');p.style.setProperty('--d',i*90+'ms');svg.appendChild(p);
+      const hot=on=>()=>{p.classList.toggle('hot',on);pin.classList.toggle('hot',on);it.classList.toggle('hot',on)};
+      it.addEventListener('mouseenter',hot(true));it.addEventListener('mouseleave',hot(false));return p;
+    });
+    const lay=()=>{
+      if(getComputedStyle(svg).display==='none')return;
+      const b=cm.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+      items.forEach((it,i)=>{
+        const t=it.querySelector('dt').getBoundingClientRect(),n=pins[+it.dataset.pin].getBoundingClientRect(),left=!!it.closest('.l');
+        const x=(left?t.right+16:t.left-16)-b.left,y=t.top+15-b.top,ex=x+(left?30:-30);
+        paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+ex.toFixed(1)+'L'+(n.left+n.width/2-b.left).toFixed(1)+','+(n.top+n.height/2-b.top).toFixed(1));
+      });
+    };
+    if(window.ResizeObserver)new ResizeObserver(lay).observe(cm);
+    addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);lay();
+    if('IntersectionObserver' in window&&!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){cm.classList.add('on');io.disconnect()}},{threshold:.3});io.observe(cm)}
+    else cm.classList.add('on');
+  }
+  // Reveal on scroll
+  if('IntersectionObserver' in window&&!calm){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    $('main>section:not(.hero)>.wrap:not(.capmap)>*, main>section>figure').forEach(el=>{
+      if(el.closest('.rv'))return;
+      const sibs=[...el.parentElement.children];el.style.setProperty('--d',Math.min(sibs.indexOf(el),5)*90+'ms');
+      el.classList.add('rv');io.observe(el);
+    });
+  }
+}
+</script>
+</body>
+</html>
