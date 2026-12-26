@@ -189,19 +189,26 @@
   const cm=one('.capmap');
   if(cm){
     const svg=cm.querySelector('svg'),items=$('[data-pin]',cm),pins=$('.pin',cm);
+    const mk=d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('pathLength','1');p.style.setProperty('--d',d+'ms');svg.appendChild(p);return p};
+    // Left column: one shared line runs down beside the text and feeds the connectors, so no lines cross
+    const lefts=items.filter(it=>it.closest('.l')),lp=[...new Set(lefts.map(it=>+it.dataset.pin))],bus=mk(120),feeds=lp.map((k,i)=>mk(420+i*110));
     const paths=items.map((it,i)=>{
-      const p=document.createElementNS('http://www.w3.org/2000/svg','path'),pin=pins[+it.dataset.pin];p.setAttribute('pathLength','1');p.style.setProperty('--d',i*90+'ms');svg.appendChild(p);
-      const hot=on=>()=>{p.classList.toggle('hot',on);pin.classList.toggle('hot',on);it.classList.toggle('hot',on)};
+      const left=lefts.includes(it),p=mk(left?lefts.indexOf(it)*70:i*90),group=left?[p,it,bus,...feeds,...lp.map(k=>pins[k])]:[p,it,pins[+it.dataset.pin]];
+      const hot=on=>()=>group.forEach(e=>e.classList.toggle('hot',on));
       it.addEventListener('mouseenter',hot(true));it.addEventListener('mouseleave',hot(false));return p;
     });
     const lay=()=>{
       if(getComputedStyle(svg).display==='none')return;
-      const b=cm.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+      const b=cm.getBoundingClientRect(),at=n=>{const r=n.getBoundingClientRect();return[r.left+r.width/2-b.left,r.top+r.height/2-b.top]};svg.setAttribute('viewBox','0 0 '+b.width+' '+b.height);
+      let bx=0,ys=[];
       items.forEach((it,i)=>{
-        const t=it.querySelector('dt').getBoundingClientRect(),n=pins[+it.dataset.pin].getBoundingClientRect(),left=!!it.closest('.l');
-        const x=(left?t.right+16:t.left-16)-b.left,y=t.top+15-b.top,ex=x+(left?30:-30);
-        paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+ex.toFixed(1)+'L'+(n.left+n.width/2-b.left).toFixed(1)+','+(n.top+n.height/2-b.top).toFixed(1));
+        const t=it.querySelector('dt').getBoundingClientRect(),left=lefts.includes(it);
+        const x=(left?t.right+16:t.left-16)-b.left,y=t.top+15-b.top;
+        if(left){bx=x+26;ys.push(y);paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+bx.toFixed(1))}
+        else{const n=at(pins[+it.dataset.pin]);paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+(x-30).toFixed(1)+'L'+n[0].toFixed(1)+','+n[1].toFixed(1))}
       });
+      lp.forEach((k,i)=>{const n=at(pins[k]),fy=n[1]+.62*(n[0]-bx);ys.push(fy);feeds[i].setAttribute('d','M'+bx.toFixed(1)+','+fy.toFixed(1)+'L'+n[0].toFixed(1)+','+n[1].toFixed(1))});
+      if(ys.length)bus.setAttribute('d','M'+bx.toFixed(1)+','+Math.min(...ys).toFixed(1)+'V'+Math.max(...ys).toFixed(1));
     };
     if(window.ResizeObserver)new ResizeObserver(lay).observe(cm);
     addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);lay();
