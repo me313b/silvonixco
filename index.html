@@ -218,11 +218,11 @@
           <figcaption><h3>Maritime</h3><p>Our first focus. Power for workboats, harbour vessels and other craft that work close to shore.</p></figcaption>
         </figure>
         <figure role="tabpanel" id="panel-van" aria-labelledby="tab-van" data-off>
-          <img src="assets/van.webp" srcset="assets/van-900.webp 900w, assets/van.webp 1680w" sizes="(max-width: 1060px) 100vw, 62vw" width="1680" height="1120" loading="lazy" alt="Concept illustration of a delivery van with a power unit in its floor">
+          <img src="assets/van.webp" srcset="assets/van-900.webp 900w, assets/van.webp 1680w" sizes="(max-width: 1060px) 100vw, 62vw" width="1680" height="1120" loading="lazy" alt="Concept illustration of a delivery van with a long, thin power unit in its floor between the axles">
           <figcaption><h3>Automotive</h3><p>Longer term. Power for vans, cars and commercial vehicles, where payload and range both count.</p></figcaption>
         </figure>
         <figure role="tabpanel" id="panel-plane" aria-labelledby="tab-plane" data-off>
-          <img src="assets/plane.webp" srcset="assets/plane-900.webp 900w, assets/plane.webp 1680w" sizes="(max-width: 1060px) 100vw, 62vw" width="1680" height="1120" loading="lazy" alt="Concept illustration of a twin propeller aircraft with a power unit in its fuselage">
+          <img src="assets/plane.webp" srcset="assets/plane-900.webp 900w, assets/plane.webp 1680w" sizes="(max-width: 1060px) 100vw, 62vw" width="1680" height="1120" loading="lazy" alt="Concept illustration of a twin propeller aircraft with a long, thin power unit along the floor of its fuselage">
           <figcaption><h3>Aerospace</h3><p>Longer term. Power for electric and hybrid aircraft, where size and weight matter most.</p></figcaption>
         </figure>
       </div>
@@ -236,12 +236,13 @@
         <p>Silvonix was founded in London in 2025. We would like to hear from manufacturers, operators and investors.</p>
       </div>
       <div class="formbox">
-        <form class="form" action="https://script.google.com/macros/s/AKfycbxhCY79u05ipSUFvLZDYR3vYmJwTSb9TCQZ8naHjG5SgB_L_Smun7f06FaDtRxB3srC5A/exec" method="post">
+        <form class="form" action="https://formsubmit.co/info@silvonix.co.uk" method="post" data-ajax="https://formsubmit.co/ajax/info@silvonix.co.uk">
+          <input type="hidden" name="_subject" value="Website enquiry"><input type="hidden" name="_next" value="https://silvonix.co.uk/#contact"><input type="hidden" name="_template" value="table">
           <p><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required data-msg="Enter your name"><span class="err" id="e-name"></span></p>
           <p><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required data-msg="Enter an email address, such as name@company.com"><span class="err" id="e-email"></span></p>
           <p class="full"><label for="f-org">Organisation <span>(optional)</span></label><input id="f-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></p>
           <p class="full"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" maxlength="5000" required data-msg="Enter a message"></textarea><span class="err" id="e-message"></span></p>
-          <p class="trap" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+          <p class="trap" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
           <div class="full send">
             <button class="button" type="submit">Send message</button>
             <p class="fine">We use these details only to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
@@ -368,11 +369,11 @@
       e.preventDefault();
       const wrong=need.filter(mark);if(wrong.length){wrong[0].focus();return}
       const v=n=>form.elements[n].value.trim(),done=()=>{form.hidden=true;sent.hidden=false;sent.focus()};
-      if(v('website')){done();return}
+      if(v('_honey')){done();return}
       fail.hidden=true;btn.disabled=true;btn.textContent='Sending';
       try{
-        const r=await fetch(form.action,{method:'POST',body:new URLSearchParams({name:v('name'),email:v('email'),message:(v('organisation')?'Organisation: '+v('organisation')+'\n\n':'')+v('message')})});
-        if(!r.ok)throw 0;done();
+        const r=await fetch(form.dataset.ajax,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),organisation:v('organisation'),message:v('message'),_subject:'Website enquiry from '+v('name'),_template:'table'})});
+        const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;done();
       }catch(x){fail.hidden=false;btn.disabled=false;btn.textContent='Send message'}
     });
   }

@@ -32,7 +32,7 @@
     <h2>This website</h2>
     <p>We do not use cookies or analytics on this website. It is hosted by GitHub, which records visitors' IP addresses for security.</p>
     <h2>When you contact us</h2>
-    <p>When you use the contact form, the name, email address, organisation and message you enter are sent to us through a service run by Google. We use them to reply to you and to manage our business relationship, which is our legitimate interest. Our email provider stores messages for us. We do not sell your data, and we keep it only for as long as we need it.</p>
+    <p>When you use the contact form, the name, email address, organisation and message you enter are sent to us by email through FormSubmit, a form handling service. We use them to reply to you and to manage our business relationship, which is our legitimate interest. Our email provider stores messages for us. We do not sell your data, and we keep it only for as long as we need it.</p>
     <h2>Your rights</h2>
     <p>You can ask us for a copy of your data, or ask us to correct it, delete it or stop using it. Email <a href="mailto:info@silvonix.co.uk">info@silvonix.co.uk</a>. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
     <p style="margin-top:40px">Last updated December 2026</p>
@@ -149,11 +149,11 @@
       e.preventDefault();
       const wrong=need.filter(mark);if(wrong.length){wrong[0].focus();return}
       const v=n=>form.elements[n].value.trim(),done=()=>{form.hidden=true;sent.hidden=false;sent.focus()};
-      if(v('website')){done();return}
+      if(v('_honey')){done();return}
       fail.hidden=true;btn.disabled=true;btn.textContent='Sending';
       try{
-        const r=await fetch(form.action,{method:'POST',body:new URLSearchParams({name:v('name'),email:v('email'),message:(v('organisation')?'Organisation: '+v('organisation')+'\n\n':'')+v('message')})});
-        if(!r.ok)throw 0;done();
+        const r=await fetch(form.dataset.ajax,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),organisation:v('organisation'),message:v('message'),_subject:'Website enquiry from '+v('name'),_template:'table'})});
+        const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;done();
       }catch(x){fail.hidden=false;btn.disabled=false;btn.textContent='Send message'}
     });
   }
