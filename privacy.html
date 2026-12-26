@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=f3edce8c">
+<link rel="stylesheet" href="style.css?v=5bf40738">
 </head>
 <body class="page">
 <header class="top">
@@ -184,7 +184,7 @@
     else{
       let ok=false;const fail=()=>{if(!ok){v.remove();still()}};
       v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
-      v.src=matchMedia('(min-width:1061px)').matches?'assets/hero-film.mp4':'assets/hero-film-720.mp4';
+      v.src=matchMedia('(min-width:1061px)').matches?'assets/hero-one.mp4':'assets/hero-one-720.mp4';
       v.addEventListener('playing',()=>{ok=true;hf.classList.add('rolling')},{once:true});v.addEventListener('error',fail);
       hf.querySelector('picture').appendChild(v);const p=v.play();if(p)p.catch(fail);setTimeout(fail,7000);
     }
