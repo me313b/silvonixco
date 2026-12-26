@@ -319,6 +319,12 @@ html:not(.js) [role=tablist]{display:none}
   .does dl div{grid-template-columns:minmax(0,1fr);gap:6px}
 }
 @media(max-width:480px){.top .wrap{padding-block:18px}.top.stuck .wrap{padding-block:10px}.top img{width:136px}}
+/* Hero film */
+.hero.film{background:#030814}
+.hero.film picture img{object-position:25% 50%;animation:none}
+.hero.film picture video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%}
+@media(prefers-reduced-motion:no-preference){.js .hero.film:not(.still) picture img{opacity:0}}
+@media(max-width:1060px){.hero.film picture{position:relative}}
 /* Signature: several lines close into one, and each section head closes up as it scrolls in */
 main>section{overflow-x:clip}
 .louvre{grid-column:1/-1;display:block;position:relative;height:49px;margin-top:clamp(4px,1vw,16px)}

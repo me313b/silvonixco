@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2e4f8bc6">
+<link rel="stylesheet" href="style.css?v=f3edce8c">
 </head>
 <body class="page">
 <header class="top">
@@ -175,6 +175,19 @@
         const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;done();
       }catch(x){fail.hidden=false;btn.disabled=false;btn.textContent='Send message'}
     });
+  }
+  // Hero film: a short product film plays once behind the headline and holds on its last frame. Without motion, the last frame is shown as a still.
+  const hf=one('.hero.film');
+  if(hf){
+    const still=()=>hf.classList.add('still'),v=document.createElement('video');
+    if(calm||!v.canPlayType||!v.canPlayType('video/mp4'))still();
+    else{
+      let ok=false;const fail=()=>{if(!ok){v.remove();still()}};
+      v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
+      v.src=matchMedia('(min-width:1061px)').matches?'assets/hero-film.mp4':'assets/hero-film-720.mp4';
+      v.addEventListener('playing',()=>{ok=true;hf.classList.add('rolling')},{once:true});v.addEventListener('error',fail);
+      hf.querySelector('picture').appendChild(v);const p=v.play();if(p)p.catch(fail);setTimeout(fail,7000);
+    }
   }
   // Hero: on wide screens the unit turns slowly. Rendered frames are blended on a canvas laid over the still.
   const hp=one('.hero picture');

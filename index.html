@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2e4f8bc6">
+<link rel="stylesheet" href="style.css?v=f3edce8c">
 <link rel="canonical" href="https://silvonix.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silvonix">
@@ -37,10 +37,10 @@
 </header>
 
 <main id="main">
-  <section class="hero dark">
+  <section class="hero dark film">
     <picture>
-      <source media="(max-width: 1060px)" srcset="assets/hero-small.webp" width="1200" height="1000">
-      <img src="assets/hero.webp" width="2240" height="1260" alt="A Silvonix power unit in a finned metal case with orange power connectors">
+      <source media="(max-width: 1060px)" srcset="assets/hero-film-end-phone.webp" width="1280" height="720">
+      <img src="assets/hero-film-end.webp" width="1920" height="1080" alt="A Silvonix power unit in a finned metal case with orange power connectors">
     </picture>
     <div class="wrap">
       <h1>Clean power for sea, road and air</h1>
@@ -416,9 +416,22 @@
       }catch(x){fail.hidden=false;btn.disabled=false;btn.textContent='Send message'}
     });
   }
+  // Hero film: a short product film plays once behind the headline and holds on its last frame. Without motion, the last frame is shown as a still.
+  const hf=one('.hero.film');
+  if(hf){
+    const still=()=>hf.classList.add('still'),v=document.createElement('video');
+    if(calm||!v.canPlayType||!v.canPlayType('video/mp4'))still();
+    else{
+      let ok=false;const fail=()=>{if(!ok){v.remove();still()}};
+      v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
+      v.src=matchMedia('(min-width:1061px)').matches?'assets/hero-film.mp4':'assets/hero-film-720.mp4';
+      v.addEventListener('playing',()=>{ok=true;hf.classList.add('rolling')},{once:true});v.addEventListener('error',fail);
+      hf.querySelector('picture').appendChild(v);const p=v.play();if(p)p.catch(fail);setTimeout(fail,7000);
+    }
+  }
   // Hero: on wide screens the unit turns slowly. Rendered frames are blended on a canvas laid over the still.
   const hp=one('.hero picture');
-  if(true&&hp&&!calm&&matchMedia('(min-width:1061px)').matches&&window.createImageBitmap){
+  if(false&&hp&&!calm&&matchMedia('(min-width:1061px)').matches&&window.createImageBitmap){
     const HN=70,HX=810,HY=250,FPS=18,still=hp.querySelector('img'),cv=document.createElement('canvas'),cx=cv.getContext('2d'),bm=new Map(),asked=new Set();
     cv.width=2240;cv.height=1260;cv.setAttribute('aria-hidden','true');
     let blobs,on=false,t0=0,held=(HN-1)/2*1000/FPS,pos=(HN-1)/2,aimP=pos,moved=-1e9;
