@@ -547,3 +547,4 @@ html:not(.js) :is(.cyc,.key){display:none}
  .bench [role=tablist]{justify-content:space-between;gap:0 14px}.bench [role=tab]{font-size:1rem}
  .striplab{text-shadow:0 0 6px var(--navy),0 0 6px var(--navy)}}
 @media(max-width:760px){.sizelab{display:none}}
+.contact .mail{margin-top:24px}.contact .mail a{color:#fff;font-weight:560;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px;white-space:nowrap}.contact .mail a:hover{text-decoration-color:#fff}
