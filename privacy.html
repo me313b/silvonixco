@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5bf40738">
+<link rel="stylesheet" href="style.css?v=d0c40b88">
 </head>
 <body class="page">
 <header class="top">
@@ -19,6 +19,8 @@
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     <nav id="nav" aria-label="Main">
       <a href="index.html#technology">Technology</a>
+      <a href="index.html#systems">Systems</a>
+      <a href="index.html#test">Tests</a>
       <a href="index.html#benefits">Benefits</a>
       <a href="index.html#sectors">Sectors</a>
       <a href="index.html#contact">Contact</a>
@@ -68,32 +70,6 @@
     return pick;
   };
   tabset($('.sectors [role=tab]'));
-  // Operating modes: the tabs set which cables carry power, and step on by themselves until one is chosen
-  const sys=one('.system'),modes=one('.modes');
-  if(sys&&modes){
-    const mt=$('[role=tab]',modes),st=$('.st',sys),pause=modes.querySelector('.pause');
-    const auto=on=>modes.classList.toggle('auto',on&&!calm);
-    const pick=tabset(mt,(t,i,user)=>{
-      sys.dataset.mode=t.dataset.mode;modes.style.setProperty('--i',i);
-      t.dataset.st.split('|').forEach((x,k)=>st[k]&&(st[k].textContent=x));
-      if(user){auto(false);pause.textContent='Play';look(t.dataset.mode==='plug'?.5:.6,true)}
-    });
-    const frame=sys.querySelector('.frame'),look=(f,smooth)=>{const w=frame.scrollWidth-frame.clientWidth;if(w>0)frame.scrollTo({left:w*f,behavior:smooth&&!calm?'smooth':'auto'})};
-    auto(true);look(.6);
-    mt.forEach((t,i)=>t.addEventListener('animationend',e=>{if(e.animationName==='fill'&&modes.classList.contains('auto'))pick(mt[(i+1)%mt.length])}));
-    pause.addEventListener('click',()=>{const go=!modes.classList.contains('auto');auto(go);pause.textContent=go?'Pause':'Play'});
-    if(frame.scrollWidth<=frame.clientWidth+1)frame.removeAttribute('tabindex');
-    // The chart is a control too: move along it, or tap it, to step through the cycle
-    const cyc=modes.querySelector('.cyc');
-    if(cyc){
-      let lx=-1,ly=-1;const at=e=>{const r=cyc.getBoundingClientRect(),f=Math.min(.999,Math.max(0,(e.clientX-r.left)/r.width));cyc.style.setProperty('--x',f.toFixed(4));const t=mt[f*mt.length|0];if(t.getAttribute('aria-selected')!=='true')pick(t,false,true)};
-      cyc.addEventListener('pointermove',e=>{if(e.clientX===lx&&e.clientY===ly)return;lx=e.clientX;ly=e.clientY;if(e.pointerType==='mouse'){cyc.classList.add('aim');at(e)}});
-      cyc.addEventListener('pointerleave',()=>cyc.classList.remove('aim'));cyc.addEventListener('click',at);
-    }
-    if(calm)pause.hidden=true;
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{sys.classList.toggle('away',!e.isIntersecting);modes.classList.toggle('away',!e.isIntersecting)}),{threshold:.25}).observe(sys);
-    else sys.classList.remove('away');
-  }
   // Comparison slider
   const mg=one('.merge');
   if(mg&&!calm&&!matchMedia('(max-height:560px)').matches){
@@ -248,7 +224,7 @@
       items.forEach(it=>io2.observe(it));
     }
     if(window.ResizeObserver)new ResizeObserver(lay).observe(cm);
-    addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);lay();
+    cm.addEventListener('relay',lay);addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);lay();
     if('IntersectionObserver' in window&&!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){cm.classList.add('on');io.disconnect()}},{threshold:.3});io.observe(cm)}
     else cm.classList.add('on');
   }
