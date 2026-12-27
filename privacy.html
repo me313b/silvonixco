@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d0c40b88">
+<link rel="stylesheet" href="style.css?v=b6d77c33">
 </head>
 <body class="page">
 <header class="top">
@@ -22,7 +22,6 @@
       <a href="index.html#systems">Systems</a>
       <a href="index.html#test">Tests</a>
       <a href="index.html#benefits">Benefits</a>
-      <a href="index.html#sectors">Sectors</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </div>
@@ -216,7 +215,7 @@
         if(left){bx=x+26;ys.push(y);paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+bx.toFixed(1))}
         else{const n=at(pins[+it.dataset.pin]);paths[i].setAttribute('d','M'+x.toFixed(1)+','+y.toFixed(1)+'H'+(x-30).toFixed(1)+'L'+n[0].toFixed(1)+','+n[1].toFixed(1))}
       });
-      lp.forEach((k,i)=>{const n=at(pins[k]),fy=n[1]+.62*(n[0]-bx);ys.push(fy);feeds[i].setAttribute('d','M'+bx.toFixed(1)+','+fy.toFixed(1)+'L'+n[0].toFixed(1)+','+n[1].toFixed(1))});
+      lp.forEach((k,i)=>{const n=at(pins[k]),fy=n[1];ys.push(fy);feeds[i].setAttribute('d','M'+bx.toFixed(1)+','+fy.toFixed(1)+'L'+n[0].toFixed(1)+','+n[1].toFixed(1))});
       if(ys.length)bus.setAttribute('d','M'+bx.toFixed(1)+','+Math.min(...ys).toFixed(1)+'V'+Math.max(...ys).toFixed(1));
     };
     if('IntersectionObserver' in window&&matchMedia('(max-width:1060px)').matches){
