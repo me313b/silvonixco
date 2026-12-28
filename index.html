@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=a4e55541">
+<link rel="stylesheet" href="style.css?v=43bb2c87">
 <link rel="canonical" href="https://silvonix.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silvonix">
@@ -367,8 +367,8 @@
       </div>
       <div class="test" data-t="charge" role="tabpanel" id="tp-charge" aria-labelledby="tt-charge" data-off>
         <div class="say"><h3>Full by morning, from an ordinary supply</h3><p>Choose a supply and a battery size to see how long a full charge takes.</p></div>
-        <div class="rig"><svg viewBox="0 0 760 500" role="img" aria-label="Battery charge rising overnight, with the four industrial sockets it can come from"></svg></div>
-        <div class="ctl"><div class="swap" role="group" aria-label="AC supply"><button type="button" aria-pressed="false">32 A single phase</button><button type="button" aria-pressed="true">32 A</button><button type="button" aria-pressed="false">63 A</button><button type="button" aria-pressed="false">125 A</button></div><label class="rng"><span>Battery size<output data-o="e"></output></span><input type="range" name="e" min="40" max="600" step="20" value="220"></label></div>
+        <div class="rig"><svg viewBox="0 0 760 540" role="img" aria-label="Battery charge rising over time, with the supplies it can come from"></svg><p class="basis" hidden>From 10% to 80%. Typical lithium-ion cells: 3% of the energy turns to heat in a one hour charge, and more in step with speed. They take less power once half full. The battery starts at 25&nbsp;°C and eases off to stay within 45&nbsp;°C, with coolant at 20&nbsp;°C.</p></div>
+        <div class="ctl"><div class="swap" role="group" aria-label="Kind of charging"><button type="button" aria-pressed="true">Overnight, AC</button><button type="button" aria-pressed="false">Ultra fast, DC</button></div><div class="swap" role="group" aria-label="AC supply"><button type="button" aria-pressed="false">32 A single phase</button><button type="button" aria-pressed="true">32 A</button><button type="button" aria-pressed="false">63 A</button><button type="button" aria-pressed="false">125 A</button></div><div hidden class="swap" role="group" aria-label="DC charger"><button type="button" aria-pressed="false">150 kW</button><button type="button" aria-pressed="false">400 kW</button><button type="button" aria-pressed="true">1 MW</button></div><label class="rng"><span>Battery size<output data-o="e"></output></span><input type="range" name="e" min="40" max="600" step="20" value="220"></label><label hidden class="rng"><span>Heat the cooling can carry away<output data-o="c"></output></span><input type="range" name="c" min="10" max="100" step="5" value="60"></label></div>
         <div class="res"><p><output data-o="h"></output><span>from empty to full</span></p><p><output data-o="k"></output><span>from the supply</span></p></div>
       </div>
       <div class="test" data-t="cost" role="tabpanel" id="tp-cost" aria-labelledby="tt-cost" data-off>
@@ -394,7 +394,7 @@
       </div>
       <div class="ben">
         <h3>For operators</h3>
-        <dl><div><dt>Simple charging</dt><dd>From a standard AC supply.</dd></div><div><dt>More time in service</dt><dd>Made to carry on through a fault.</dd></div><div><dt>Longer battery life</dt><dd>Every cell kept in balance.</dd></div><div><dt>Repair by the level</dt><dd>Replace one part, keep the rest.</dd></div><div><dt>A second life</dt><dd>From the road to the grid.</dd></div></dl>
+        <dl><div><dt>Simple charging</dt><dd>Overnight from AC, or fast from DC.</dd></div><div><dt>More time in service</dt><dd>Made to carry on through a fault.</dd></div><div><dt>Longer battery life</dt><dd>Every cell kept in balance.</dd></div><div><dt>Repair by the level</dt><dd>Replace one part, keep the rest.</dd></div><div><dt>A second life</dt><dd>From the road to the grid.</dd></div></dl>
       </div>
     </div>
   </section>
@@ -628,6 +628,6 @@
   }
 }
 </script>
-<script src="assets/live.js?v=fa754da9"></script>
+<script src="assets/live.js?v=80dd29b2"></script>
 </body>
 </html>
