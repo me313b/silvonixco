@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=70c24888">
+<link rel="stylesheet" href="style.css?v=a4e55541">
 <link rel="canonical" href="https://silvonix.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Silvonix">
@@ -336,34 +336,46 @@
   <section class="tests dark" id="test">
     <div class="wrap split head">
       <h2>Put it to the test</h2>
-      <p class="lede">Four simple models. You set the numbers, so they are not Silvonix ratings.</p>
+      <p class="lede">Six simple models. You set the numbers, so they are not Silvonix ratings.</p>
       <span class="louvre" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </div>
     <div class="wrap bench">
-      <div role="tablist" aria-label="Tests"><button type="button" role="tab" id="tt-eff" aria-controls="tp-eff" aria-selected="true">Efficiency</button><button type="button" role="tab" id="tt-rel" aria-controls="tp-rel" aria-selected="false" tabindex=-1>Reliability</button><button type="button" role="tab" id="tt-life" aria-controls="tp-life" aria-selected="false" tabindex=-1>Battery life</button><button type="button" role="tab" id="tt-charge" aria-controls="tp-charge" aria-selected="false" tabindex=-1>Charging</button></div>
+      <div role="tablist" aria-label="Tests"><button type="button" role="tab" id="tt-eff" aria-controls="tp-eff" aria-selected="true">Efficiency</button><button type="button" role="tab" id="tt-cool" aria-controls="tp-cool" aria-selected="false" tabindex=-1>Cooling</button><button type="button" role="tab" id="tt-rel" aria-controls="tp-rel" aria-selected="false" tabindex=-1>Reliability</button><button type="button" role="tab" id="tt-life" aria-controls="tp-life" aria-selected="false" tabindex=-1>Second life</button><button type="button" role="tab" id="tt-charge" aria-controls="tp-charge" aria-selected="false" tabindex=-1>Charging</button><button type="button" role="tab" id="tt-cost" aria-controls="tp-cost" aria-selected="false" tabindex=-1>Cost</button></div>
       <div class="test" data-t="eff" role="tabpanel" id="tp-eff" aria-labelledby="tt-eff">
         <div class="say"><h3>The same energy goes further</h3><p>The platform is designed to lose less between the battery and the motor. See what each point is worth.</p></div>
         <div class="rig"><svg viewBox="0 0 760 392" role="img" aria-label="Two journeys on the same energy, one with a system today and one with less lost"></svg><p class="basis"></p></div>
         <div class="ctl"><div class="swap" role="group" aria-label="What it powers"><button type="button" aria-pressed="true">Truck</button><button type="button" aria-pressed="false">Workboat</button><button type="button" aria-pressed="false">Storage site</button></div><label class="rng"><span>A system today<output data-o="a"></output></span><input type="range" name="a" min="80" max="98" step="1" value="88"></label><label class="rng"><span>With less lost<output data-o="b"></output></span><input type="range" name="b" min="80" max="98" step="1" value="94"></label></div>
         <div class="res"><p><output data-o="more"></output><output class="gw" data-o="what"></output></p><p><output data-o="heat"></output><span>less heat to cool at the power shown</span></p></div>
       </div>
+      <div class="test" data-t="cool" role="tabpanel" id="tp-cool" aria-labelledby="tt-cool" data-off>
+        <div class="say"><h3>No level left running hot</h3><p>Cells age faster when they run hot, so the hottest level sets the pace. The cabinet is designed to feed every level straight from the supply.</p></div>
+        <div class="rig"><div class="stack"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><svg viewBox="0 0 760 434" role="img" aria-label="Two cabinets with the same coolant flow, one passing it from level to level and one feeding each level directly. Hoses and levels are coloured by temperature."></svg></div><p class="basis">Coolant enters at 20 °C, half water and half glycol. Both cabinets get the same total flow. Temperatures are the average of the coolant in each level.</p></div>
+        <div class="ctl"><label class="rng"><span>Heat from each level<output data-o="q"></output></span><input type="range" name="q" min="2" max="30" step="1" value="15"></label><label class="rng"><span>Coolant flow, whole cabinet<output data-o="f"></output></span><input type="range" name="f" min="4" max="40" step="1" value="8"></label></div>
+        <div class="res"><p><output data-o="a"></output><span>hottest level, one after another</span></p><p><output data-o="b"></output><span>hottest level, each with its own feed</span></p></div>
+      </div>
       <div class="test" data-t="rel" role="tabpanel" id="tp-rel" aria-labelledby="tt-rel" data-off>
-        <div class="say"><h3>One fault should not stop the job</h3><p>Select any unit to switch it off. Units that share the load are designed to carry on.</p></div>
-        <div class="rig"><svg viewBox="0 0 760 532" role="group" aria-label="Four separate units in a chain, and twelve Silvonix units that share the load"></svg></div>
-        <div class="ctl"><div class="acts"><button type="button" class="hit">Cause a fault</button><button type="button" class="mend">Repair all</button></div><label class="rng"><span>Chance that any one unit fails<output data-o="p"></output></span><input type="range" name="p" min="1" max="20" step="1" value="5"></label></div>
-        <div class="res"><p><output data-o="a"></output><span>chance that the chain still works</span></p><p><output data-o="b"></output><span>chance that at least 10 of the 12 units still work</span></p></div>
+        <div class="say"><h3>One fault should not stop the job</h3><p>Select any level to make it fail. The rest are designed to carry on, while the faulty level is taken out for repair, reuse or recycling.</p></div>
+        <div class="rig"><svg viewBox="0 0 760 500" role="group" aria-label="Four separate units in a chain, and twelve Silvonix units that share the load"></svg></div>
+        <div class="ctl"><div class="acts"><button type="button" class="hit">Cause a fault</button><button type="button" class="pull">Take it out</button><button type="button" class="mend">Fit new</button></div><label class="rng"><span>Chance that any one part fails<output data-o="p"></output></span><input type="range" name="p" min="1" max="20" step="1" value="5"></label></div>
+        <div class="res"><p><output data-o="a"></output><span>chance that the chain still works</span></p><p><output data-o="b"></output><span>chance that at least 10 of the 12 levels still work</span></p><p><output data-o="keep"></output><span>of the levels stay in place while the rest are replaced</span></p></div>
       </div>
       <div class="test" data-t="life" role="tabpanel" id="tp-life" aria-labelledby="tt-life" data-off>
-        <div class="say"><h3>The weakest cell should not decide</h3><p>Cells age at different rates. Drag any of them up or down. The platform is designed to use each one for what it can still do.</p></div>
-        <div class="rig"><svg viewBox="0 0 760 440" role="group" aria-label="Eight cells in different conditions"></svg></div>
-        <div class="ctl"><div class="swap" role="group" aria-label="How the cells are worked"><button type="button" aria-pressed="true">Each on its own terms</button><button type="button" aria-pressed="false">All as one</button></div><label class="rng"><span>How unevenly the cells have aged<output data-o="s"></output></span><input type="range" name="s" min="0" max="100" step="1" value="55"></label></div>
-        <div class="res"><p><output data-o="b"></output><span>of the energy, each on its own terms</span></p><p><output data-o="a"></output><span>of the energy, all as one</span></p></div>
+        <div class="say"><h3>Different batteries, working together</h3><p>Used batteries differ in size, make and age. Drag any of them up or down. The platform is designed to use each one for what it can still give.</p></div>
+        <div class="rig"><svg viewBox="0 0 760 452" role="group" aria-label="Eight batteries of different sizes and conditions"></svg></div>
+        <div class="ctl"><div class="swap" role="group" aria-label="How the batteries are worked"><button type="button" aria-pressed="true">Each on its own terms</button><button type="button" aria-pressed="false">All as one</button></div><div class="swap" role="group" aria-label="Where the batteries come from"><button type="button" aria-pressed="true">Different makes</button><button type="button" aria-pressed="false">All the same</button></div><label class="rng"><span>How unevenly they have aged<output data-o="s"></output></span><input type="range" name="s" min="0" max="100" step="1" value="55"></label></div>
+        <div class="res"><p><output data-o="b"></output><span>to use, each on its own terms</span></p><p><output data-o="a"></output><span>to use, all as one</span></p></div>
       </div>
       <div class="test" data-t="charge" role="tabpanel" id="tp-charge" aria-labelledby="tt-charge" data-off>
         <div class="say"><h3>Full by morning, from an ordinary supply</h3><p>Choose a supply and a battery size to see how long a full charge takes.</p></div>
-        <div class="rig"><svg viewBox="0 0 760 336" role="img" aria-label="Battery charge rising overnight"></svg></div>
+        <div class="rig"><svg viewBox="0 0 760 500" role="img" aria-label="Battery charge rising overnight, with the four industrial sockets it can come from"></svg></div>
         <div class="ctl"><div class="swap" role="group" aria-label="AC supply"><button type="button" aria-pressed="false">32 A single phase</button><button type="button" aria-pressed="true">32 A</button><button type="button" aria-pressed="false">63 A</button><button type="button" aria-pressed="false">125 A</button></div><label class="rng"><span>Battery size<output data-o="e"></output></span><input type="range" name="e" min="40" max="600" step="20" value="220"></label></div>
         <div class="res"><p><output data-o="h"></output><span>from empty to full</span></p><p><output data-o="k"></output><span>from the supply</span></p></div>
+      </div>
+      <div class="test" data-t="cost" role="tabpanel" id="tp-cost" aria-labelledby="tt-cost" data-off>
+        <div class="say"><h3>Small savings, every working day</h3><p>Energy that is not lost does not have to be bought. A battery that can be repaired one level at a time does not have to be replaced whole.</p></div>
+        <div class="rig"><svg viewBox="0 0 760 330" role="img" aria-label="Ten year cost of lost energy and battery replacement, for two systems"></svg><p class="basis">Ten years, 300 days a year. 400 kWh battery in twelve levels. 88% efficient today, 94% with less lost. One battery fault in that time. Labour and finance are not included.</p></div>
+        <div class="ctl"><div class="swap" role="group" aria-label="After a fault, today"><button type="button" aria-pressed="true">Replace a quarter</button><button type="button" aria-pressed="false">Replace it all</button></div><label class="rng"><span>Energy used each day<output data-o="u"></output></span><input type="range" name="u" min="50" max="600" step="10" value="300"></label><label class="rng"><span>Price of electricity<output data-o="p"></output></span><input type="range" name="p" min="8" max="60" step="1" value="25"></label><label class="rng"><span>Price of a new battery<output data-o="b"></output></span><input type="range" name="b" min="60" max="300" step="10" value="150"></label></div>
+        <div class="res"><p><output data-o="save"></output><span>less to pay over ten years</span></p><p><output data-o="en"></output><span>of that is energy</span></p></div>
       </div>
     </div>
   </section>
@@ -378,11 +390,11 @@
     <div class="wrap bens">
       <div class="ben">
         <h3>For builders</h3>
-        <dl><div><dt>Fewer parts</dt><dd>One unit in place of four.</dd></div><div><dt>Less wiring</dt><dd>Fewer cables and hoses to route.</dd></div><div><dt>More room</dt><dd>Space left for payload or energy.</dd></div><div><dt>One design, many sizes</dt><dd>Units combine for more power.</dd></div></dl>
+        <dl><div><dt>Fewer parts</dt><dd>One unit in place of four.</dd></div><div><dt>Less wiring</dt><dd>Fewer cables to route.</dd></div><div><dt>Simpler cooling</dt><dd>One circuit in place of several.</dd></div><div><dt>More room</dt><dd>Space left for payload or energy.</dd></div><div><dt>One design, many sizes</dt><dd>Units combine for more power.</dd></div></dl>
       </div>
       <div class="ben">
         <h3>For operators</h3>
-        <dl><div><dt>Simple charging</dt><dd>From a standard AC supply.</dd></div><div><dt>More time in service</dt><dd>Made to carry on through a fault.</dd></div><div><dt>Longer battery life</dt><dd>Every cell kept in balance.</dd></div><div><dt>A second life</dt><dd>From the road to the grid.</dd></div></dl>
+        <dl><div><dt>Simple charging</dt><dd>From a standard AC supply.</dd></div><div><dt>More time in service</dt><dd>Made to carry on through a fault.</dd></div><div><dt>Longer battery life</dt><dd>Every cell kept in balance.</dd></div><div><dt>Repair by the level</dt><dd>Replace one part, keep the rest.</dd></div><div><dt>A second life</dt><dd>From the road to the grid.</dd></div></dl>
       </div>
     </div>
   </section>
@@ -616,6 +628,6 @@
   }
 }
 </script>
-<script src="assets/live.js?v=fdd8c3c8"></script>
+<script src="assets/live.js?v=fa754da9"></script>
 </body>
 </html>

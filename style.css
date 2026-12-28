@@ -548,3 +548,18 @@ html:not(.js) :is(.cyc,.key){display:none}
  .striplab{text-shadow:0 0 6px var(--navy),0 0 6px var(--navy)}}
 @media(max-width:760px){.sizelab{display:none}}
 .contact .mail{margin-top:24px}.contact .mail a{color:#fff;font-weight:560;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px;white-space:nowrap}.contact .mail a:hover{text-decoration-color:#fff}
+/* 28 Dec: cooling, repair, mixed batteries, cost */
+.rig .heat{fill-opacity:.5;mix-blend-mode:hard-light;transition:fill .3s}.rig .cool{fill:none;stroke-width:6;stroke-linejoin:round;transition:stroke .3s}
+.rig .slot{opacity:0;transition:opacity .35s}.rig .slot rect{fill:#02060f}.rig .slot path{stroke:#4d6796;stroke-width:3}.rig .out .slot{opacity:1}.rig .out .cross{opacity:0}
+.acts{flex-wrap:wrap;gap:0 24px}.acts button:disabled{opacity:.4;cursor:default}
+.rig .rep{fill:#8a4a22}.rig .rep.on{fill:#ff9a57}.rig .v.in{fill:#fff}
+.ctl .swap+.swap{margin-top:2px}
+@media(max-width:760px){.bench [role=tablist]{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;overflow:visible;margin-inline:0;padding-inline:0}.bench [role=tab]{padding:10px 0 12px;text-align:left}}
+.ctl .swap{gap:0 15px}.ctl .swap button{white-space:nowrap}
+.rig .heat{fill-opacity:.62}
+/* detailed pictures in the tests */
+.stack{position:relative}.rig .stack canvas{position:absolute;height:auto;aspect-ratio:10/13}.rig .stack svg{position:relative}
+.rig .slot{overflow:hidden}.rig .lamp{fill:#ff4a1c;opacity:0;filter:drop-shadow(0 0 5px #ff5a24)}.rig .bad .lamp{opacity:1}.rig .out .lamp{opacity:0}.rig .out .shade{fill-opacity:0}.rig .bad .shade{fill-opacity:.62}
+.rig .sock{opacity:.34;cursor:pointer;transition:opacity .3s}.rig .sock:hover{opacity:.75}.rig .sock.on{opacity:1}
+.rig .slot,.rig .lamp,.rig .cross{pointer-events:none}
+.rig .bad .slot image,.rig .part.bad:hover .slot image{filter:none}
